@@ -1,5 +1,5 @@
 # Japan Travel AI Agent
-A sophisticated RAG (Retrieval-Augmented Generation) and Real-time Search travel planner. 
+A sophisticated Retrieval-Augmented Generation and Real-time Search travel planner. 
 It blends a deep local knowledge base with live Google Maps data to generate optimized, data-backed Japanese itineraries.
 
 
@@ -24,15 +24,15 @@ scraw.ipynb: Web crawler for building the static knowledge base.
 # structure:
 ```bash
 project/
-├── app.py                 # Streamlit UI main program
-├── online.py              # Google Places API 
-├── rag.py                 # RAG (Vector DB)
+├── app.py                 
+├── online.py             
+├── rag.py                
 ├── llm/
-│   └── client.py          # LLM API caller
+│   └── client.py         
 └── services/
-    ├── chat_service.py    # chat llm
-    ├── orchestrator.py    # system control pipeline
-    └── search_service.py  # search combine rag and request
+    ├── chat_service.py    
+    ├── orchestrator.py   
+    └── search_service.py  
 ```
 # Tech Stack
 Frontend: StreamlitVector
@@ -56,7 +56,7 @@ venv\Scripts\activate     # Windows
 
 ## Install Dependencies:
 ```bash
-pip install streamlit requests chromadb sentence-transformers tqdm tiktoken
+pip install -r requirements.txt
 ```
 # Execution Flow
 ## Step 1: Initialize Knowledge Base (RAG Preprocessing)

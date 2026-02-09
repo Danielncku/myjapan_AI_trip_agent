@@ -3,8 +3,8 @@
 import requests
 from requests.exceptions import ReadTimeout, RequestException
 
-BASE_URL = "https://api-gateway.netdb.csie.ncku.edu.tw"
-API_KEY = "310a74d867f37d99be699d13858837f61ab69457c6cefabb79d99d24dfade99b"  # ⚠️ 之後記得用環境變數
+BASE_URL = "" 
+API_KEY = ""  # use your own
 
 HEADERS = {
     "Authorization": f"Bearer {API_KEY}",
@@ -27,7 +27,7 @@ def call_llm(prompt: str, model: str = "gpt-oss:20b") -> str: #change llm
             url,
             headers=HEADERS,
             json=payload,
-            timeout=180 # 建議設定具體秒數，避免無限等待
+            timeout=180 
         )
         resp.raise_for_status()
 

@@ -13,7 +13,7 @@ import json
 import streamlit.components.v1 as components
 from datetime import datetime, timedelta
 from services.chat_service import chat_with_ai, get_quick_answer
-from online import search_places_python  # 新增：匯入 Google Places 搜尋功能
+from online import search_places_python  # Google Places searcher
 
 # 頁面配置
 st.set_page_config(
@@ -23,7 +23,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# 自定義 CSS 樣式（保持原樣）
+# CSS
 st.markdown("""
 <style>
     .main {
@@ -219,7 +219,7 @@ def get_base64_image(image_path):
     except Exception as e:
         return None
 
-# 初始化 session state
+# session state
 if "result" not in st.session_state:
     st.session_state.result = None
 if "search_history" not in st.session_state:
@@ -275,7 +275,7 @@ def display_full_map(attractions, hotels, restaurants):
     在地圖上顯示所有分類的點，並用顏色區分：
     景點(紅)、住宿(藍)、餐廳(橘)
     """
-    # 找一個起始中心點（以景點的第一筆為優先）
+    # 起始中心點
     all_data = (attractions or []) + (hotels or []) + (restaurants or [])
     if not all_data:
         st.warning("暫無地點數據可顯示。")
@@ -287,7 +287,7 @@ def display_full_map(attractions, hotels, restaurants):
     
     m = folium.Map(location=[center_lat, center_lng], zoom_start=13, control_scale=True)
 
-    # 定義顯示配置 [資料, 顏色, 圖示]
+    # 定義顯示配置
     configs = [
         (attractions, "red", "info-sign"),
         (hotels, "blue", "home"),
